@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\psi=\\Gamma'/\\Gamma$ and $R(x)=\\psi(x+1/2)-\\log x$. For any $n$ and real coefficients $a_0,\\dots,a_{n+1},b_0,\\dots,b_n$, let $F(x)=R(x)\\sum_{k=0}^{n+1}a_kx^{2k}-\\sum_{k=0}^nb_kx^{2k}$. (i) If $F$ is completely monotone on $(0,\\infty)$ and $x^{2n+4}F(x)\\to c$ as $x\\to\\infty$ for some finite $c\\ne0$ (i.e. $F$ solves Problem 1), then $a_0>0$. (ii) More generally, if $F$ is completely monotone and nonconstant on $(0,\\infty)$, then $a_0>0$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Filter Topology\n\n-- ψ = Γ'/Γ (note.tex, \"Write $\\psi=\\Gamma'/\\Gamma$\")\nnoncomputable def yczPsi (x : ℝ) : ℝ := deriv Real.Gamma x / Real.Gamma x\n\n-- R(x) = ψ(x+1/2) - log x  (note.tex, eq:R)\nnoncomputable def yczR (x : ℝ) : ℝ := yczPsi (x + 1 / 2) - Real.log x\n\n-- Complete monotonicity on (0,∞): smoothness and (-1)^n f^{(n)}(x) ≥ 0 for all n ≥ 0, x > 0\ndef yczCompletelyMonotone (f : ℝ → ℝ) : Prop :=\n  ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f (Set.Ioi 0) ∧\n    ∀ n : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ (-1 : ℝ) ^ n * iteratedDerivWithin n f (Set.Ioi 0) x\n\n-- The polynomial--R form of Problem 1 (note.tex, eq:problem):\n-- F(x) = R(x) ∑_{k=0}^{n+1} a_k x^{2k} - ∑_{k=0}^{n} b_k x^{2k}\nnoncomputable def yczF (n : ℕ) (a : Fin (n + 2) → ℝ) (b : Fin (n + 1) → ℝ) (x : ℝ) : ℝ :=\n  yczR x * (∑ k : Fin (n + 2), a k * x ^ (2 * (k : ℕ))) -\n    ∑ k : Fin (n + 1), b k * x ^ (2 * (k : ℕ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a : Fin (n + 2) → ℝ) (b : Fin (n + 1) → ℝ),\n    -- every solution of Problem 1 has a_0 > 0\n    ((yczCompletelyMonotone (yczF n a b) ∧\n        ∃ c : ℝ, c ≠ 0 ∧\n          Tendsto (fun x : ℝ => x ^ (2 * n + 4) * yczF n a b x) atTop (𝓝 c)) →\n      0 < a 0) ∧\n    -- a nonconstant completely monotone function of this form has a_0 > 0\n    ((yczCompletelyMonotone (yczF n a b) ∧\n        ∃ x : ℝ, 0 < x ∧ ∃ y : ℝ, 0 < y ∧ yczF n a b x ≠ yczF n a b y) →\n      0 < a 0)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4228a3b3c59a77e47c413027c21ddd606fc9fb2b",
+  "reading": {
+    "en": {
+      "contribution": "The proof analyses the behaviour of the function as the argument decreases to 0, using that the digamma function at the argument plus one half is smooth at 0, so the remainder function equals minus the logarithm of the argument plus a bounded term and its derivative equals minus the reciprocal of the argument plus a bounded term. Together with nonnegativity of the function, nonpositivity of its first derivative and nonnegativity of its second derivative, which follow from complete monotonicity, this forces the constant coefficient to be nonnegative and rules out its vanishing for nonconstant functions.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (this note). Problem 1 is posed by Yang–Chu–Zhang (2015), p. 16.",
+      "motivation": "Yang, Chu and Zhang asked (Problem 1) for combinations of the remainder function with even polynomials that are completely monotone and decay exactly like the reciprocal of the argument raised to the power four more than twice the index. A simple necessary sign condition on the constant coefficient of the multiplying polynomial restricts the search in every degree, including the unresolved indices two and higher.",
+      "statement": "Let $\\psi=\\Gamma'/\\Gamma$ and $R(x)=\\psi(x+1/2)-\\log x$. For any $n$ and real coefficients $a_0,\\dots,a_{n+1},b_0,\\dots,b_n$, let $F(x)=R(x)\\sum_{k=0}^{n+1}a_kx^{2k}-\\sum_{k=0}^nb_kx^{2k}$. (i) If $F$ is completely monotone on $(0,\\infty)$ and $x^{2n+4}F(x)\\to c$ as $x\\to\\infty$ for some finite $c\\ne0$ (i.e. $F$ solves Problem 1), then $a_0>0$. (ii) More generally, if $F$ is completely monotone and nonconstant on $(0,\\infty)$, then $a_0>0$.",
+      "title": "The constant coefficient in Yang–Chu–Zhang Problem 1 is positive"
+    },
+    "zh": {
+      "contribution": "证明分析自变量递减趋于 0 时函数的行为，利用双伽马函数在自变量加二分之一处的值在 0 处光滑，故余项函数等于负的自变量对数加一个有界项，其导数等于负的自变量倒数加一个有界项。结合完全单调性给出的函数非负、一阶导数非正、二阶导数非负，得到常数项系数非负，并对非常值函数排除该系数为零。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang（本文）证明。问题 1 由 Yang–Chu–Zhang (2015)，第 16 页提出。",
+      "motivation": "Yang、Chu 与 Zhang 在问题 1 中询问：余项函数与偶多项式的哪些组合是完全单调的，且衰减恰如自变量的倒数的（指标的两倍加四）次幂。关于乘子多项式常数项系数的简单符号必要条件在每个次数（包括尚未解决的指标二及以上）下都缩小了搜索范围。",
+      "statement": "设 $\\psi=\\Gamma'/\\Gamma$，$R(x)=\\psi(x+1/2)-\\log x$。对任意 $n$ 与实系数 $a_0,\\dots,a_{n+1},b_0,\\dots,b_n$，令 $F(x)=R(x)\\sum_{k=0}^{n+1}a_kx^{2k}-\\sum_{k=0}^nb_kx^{2k}$。(i) 若 $F$ 在 $(0,\\infty)$ 上完全单调，且当 $x\\to\\infty$ 时 $x^{2n+4}F(x)\\to c$，其中 $c$ 为有限非零实数（即 $F$ 是问题 1 的解），则 $a_0>0$。(ii) 更一般地，若 $F$ 在 $(0,\\infty)$ 上完全单调且非常值，则 $a_0>0$。",
+      "title": "Yang–Chu–Zhang 问题 1 中常数项系数为正"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062245-7FBA-TheConstantCoefficientInYangChuZhangProblem1IsPositive",
+  "review_scope": {
+    "boundary_cases": "$a_0=0$ and $a_0<0$ are both excluded. Constant CM functions (e.g. all coefficients zero) are excluded from (ii) by the nonconstancy hypothesis and from (i) by $c\\ne0$.",
+    "correspondence": {
+      "conclusion": "$a_0>0$.",
+      "correspondence": "`yczF n a b` with `a : Fin (n+2) → ℝ` and `b : Fin (n+1) → ℝ` is exactly R(x)·Σ_{k=0}^{n+1} a_k x^{2k} − Σ_{k=0}^{n} b_k x^{2k}, and `a 0` is a_0. The Problem 1 conditions are CM together with ∃ c ≠ 0 such that x^{2n+4}F(x) → c, which is the source's 'lim x^{2n+4}F(x) = c ≠ 0, ±∞'. The second conjunct encodes 'nonconstant completely monotone' as CM plus two points of (0,∞) where F takes different values. That is the right notion of nonconstancy on the domain, and the source's proof (a_0<0 gives F→−∞; a_0=0 gives F'→0 at 0+, hence F constant) supports it for every n. Allowing n = 0 does not overreach, because the argument does not depend on n. The hypotheses are satisfiable: Corollary 3's family tG_{a_T} is an example.",
+      "definitions": "$R(x)=\\psi(x+1/2)-\\log x$ with $\\psi=\\Gamma'/\\Gamma$. Polynomial–$R$ form: $F(x)=R(x)\\sum_{k=0}^{n+1}a_kx^{2k}-\\sum_{k=0}^{n}b_kx^{2k}$. Completely monotone on $(0,\\infty)$: smooth and $(-1)^mF^{(m)}(x)\\ge0$ for all $m\\ge0$, $x>0$. A solution of Problem 1 is such an $F$ that is completely monotone and has $\\lim_{x\\to\\infty}x^{2n+4}F(x)=c$ for some real $c\\ne0$ (finite).",
+      "hypotheses": "(i) complete monotonicity plus finite nonzero scaled limit; (ii) complete monotonicity plus nonconstancy on $(0,\\infty)$.",
+      "reviewer": "site-review-q49GrmBPGa-0rIYUGSaBdkop8Nhuy_DxfyTOcr1eOv4",
+      "scope": "Original curated target direct-cc293ffb977c0077eaec8202 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $\\psi=\\Gamma'/\\Gamma$ and $R(x)=\\psi(x+1/2)-\\log x$. For any $n$ and real coefficients $a_0,\\dots,a_{n+1},b_0,\\dots,b_n$, let $F(x)=R(x)\\sum_{k=0}^{n+1}a_kx^{2k}-\\sum_{k=0}^nb_kx^{2k}$. (i) If $F$ is completely monotone on $(0,\\infty)$ and $x^{2n+4}F(x)\\to c$ as $x\\to\\infty$ for some finite $c\\ne0$ (i.e. $F$ solves Problem 1), then $a_0>0$. (ii) More generally, if $F$ is completely monotone and nonconstant on $(0,\\infty)$, then $a_0>0$."
+    },
+    "dependencies": "Smoothness of $\\psi(x+1/2)$ near $0$, so $R(x)=-\\log x+O(1)$, $R'(x)=-1/x+O(1)$ as $x\\downarrow0$; $F\\ge0$, $F'\\le0$, $F''\\ge0$ from complete monotonicity.",
+    "domains": "$n\\in\\mathbb N$; real coefficients $a_0,\\dots,a_{n+1}$, $b_0,\\dots,b_n$; $x\\in(0,\\infty)$.",
+    "nonvacuity": "By Corollary 3 of the note (Yang–Chu–Zhang Theorem 4), $F=tG_{a_T}$, $t>0$, with $n=1$ is a solution with $c=627404761t/10287535104\\ne0$; it is nonconstant.",
+    "preparer": "site-publication-4228a3b3c59a77e47c413027c21ddd606fc9fb2b",
+    "reviewer": "site-review-q49GrmBPGa-0rIYUGSaBdkop8Nhuy_DxfyTOcr1eOv4",
+    "source_sha256": "1a722560a65f6cf31058476950620f968e740a5b69f0b6aa2c772b06c35f4a26",
+    "target_digest": "464394c0bb7aa5d7608b86c7a1e2657e870c0105d5893a48f1bd45d0454296c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 153–155, 162–164",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note). Problem 1 is posed by Yang–Chu–Zhang (2015), p. 16.",
+    "revision": "4228a3b3c59a77e47c413027c21ddd606fc9fb2b",
+    "sha256": "1a722560a65f6cf31058476950620f968e740a5b69f0b6aa2c772b06c35f4a26"
+  },
+  "source_digest": "1a722560a65f6cf31058476950620f968e740a5b69f0b6aa2c772b06c35f4a26",
+  "sources": {
+    "README.md": {
+      "sha256": "1a722560a65f6cf31058476950620f968e740a5b69f0b6aa2c772b06c35f4a26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\n\n-- ψ = Γ'/Γ (note.tex, \"Write $\\psi=\\Gamma'/\\Gamma$\")\nnoncomputable def yczPsi (x : ℝ) : ℝ := deriv Real.Gamma x / Real.Gamma x\n\n-- R(x) = ψ(x+1/2) - log x  (note.tex, eq:R)\nnoncomputable def yczR (x : ℝ) : ℝ := yczPsi (x + 1 / 2) - Real.log x\n\n-- Complete monotonicity on (0,∞): smoothness and (-1)^n f^{(n)}(x) ≥ 0 for all n ≥ 0, x > 0\ndef yczCompletelyMonotone (f : ℝ → ℝ) : Prop :=\n  ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f (Set.Ioi 0) ∧\n    ∀ n : ℕ, ∀ x : ℝ, 0 < x → 0 ≤ (-1 : ℝ) ^ n * iteratedDerivWithin n f (Set.Ioi 0) x\n\n-- The polynomial--R form of Problem 1 (note.tex, eq:problem):\n-- F(x) = R(x) ∑_{k=0}^{n+1} a_k x^{2k} - ∑_{k=0}^{n} b_k x^{2k}\nnoncomputable def yczF (n : ℕ) (a : Fin (n + 2) → ℝ) (b : Fin (n + 1) → ℝ) (x : ℝ) : ℝ :=\n  yczR x * (∑ k : Fin (n + 2), a k * x ^ (2 * (k : ℕ))) -\n    ∑ k : Fin (n + 1), b k * x ^ (2 * (k : ℕ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (a : Fin (n + 2) → ℝ) (b : Fin (n + 1) → ℝ),\n    -- every solution of Problem 1 has a_0 > 0\n    ((yczCompletelyMonotone (yczF n a b) ∧\n        ∃ c : ℝ, c ≠ 0 ∧\n          Tendsto (fun x : ℝ => x ^ (2 * n + 4) * yczF n a b x) atTop (𝓝 c)) →\n      0 < a 0) ∧\n    -- a nonconstant completely monotone function of this form has a_0 > 0\n    ((yczCompletelyMonotone (yczF n a b) ∧\n        ∃ x : ℝ, 0 < x ∧ ∃ y : ℝ, 0 < y ∧ yczF n a b x ≠ yczF n a b y) →\n      0 < a 0)\n",
+    "state": "preparing",
+    "target_digest": "464394c0bb7aa5d7608b86c7a1e2657e870c0105d5893a48f1bd45d0454296c9"
+  },
+  "target_id": "proposition"
+}
