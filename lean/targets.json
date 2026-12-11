@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062245-7FBA-TheConstantCoefficientInYangChuZhangProblem1IsPositive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi=\\Gamma'/\\Gamma$ and $R(x)=\\psi(x+1/2)-\\log x$. For any $n$ and real coefficients $a_0,\\dots,a_{n+1},b_0,\\dots,b_n$, let $F(x)=R(x)\\sum_{k=0}^{n+1}a_kx^{2k}-\\sum_{k=0}^nb_kx^{2k}$. (i) If $F$ is completely monotone on $(0,\\infty)$ and $x^{2n+4}F(x)\\to c$ as $x\\to\\infty$ for some finite $c\\ne0$ (i.e. $F$ solves Problem 1), then $a_0>0$. (ii) More generally, if $F$ is completely monotone and nonconstant on $(0,\\infty)$, then $a_0>0$.",
+          "title": "The constant coefficient in Yang–Chu–Zhang Problem 1 is positive",
+          "value": "Yang, Chu and Zhang asked (Problem 1) for combinations of the remainder function with even polynomials that are completely monotone and decay exactly like the reciprocal of the argument raised to the power four more than twice the index. A simple necessary sign condition on the constant coefficient of the multiplying polynomial restricts the search in every degree, including the unresolved indices two and higher.\n\nThe proof analyses the behaviour of the function as the argument decreases to 0, using that the digamma function at the argument plus one half is smooth at 0, so the remainder function equals minus the logarithm of the argument plus a bounded term and its derivative equals minus the reciprocal of the argument plus a bounded term. Together with nonnegativity of the function, nonpositivity of its first derivative and nonnegativity of its second derivative, which follow from complete monotonicity, this forces the constant coefficient to be nonnegative and rules out its vanishing for nonconstant functions."
+        },
+        "zh": {
+          "statement": "设 $\\psi=\\Gamma'/\\Gamma$，$R(x)=\\psi(x+1/2)-\\log x$。对任意 $n$ 与实系数 $a_0,\\dots,a_{n+1},b_0,\\dots,b_n$，令 $F(x)=R(x)\\sum_{k=0}^{n+1}a_kx^{2k}-\\sum_{k=0}^nb_kx^{2k}$。(i) 若 $F$ 在 $(0,\\infty)$ 上完全单调，且当 $x\\to\\infty$ 时 $x^{2n+4}F(x)\\to c$，其中 $c$ 为有限非零实数（即 $F$ 是问题 1 的解），则 $a_0>0$。(ii) 更一般地，若 $F$ 在 $(0,\\infty)$ 上完全单调且非常值，则 $a_0>0$。",
+          "title": "Yang–Chu–Zhang 问题 1 中常数项系数为正",
+          "value": "Yang、Chu 与 Zhang 在问题 1 中询问：余项函数与偶多项式的哪些组合是完全单调的，且衰减恰如自变量的倒数的（指标的两倍加四）次幂。关于乘子多项式常数项系数的简单符号必要条件在每个次数（包括尚未解决的指标二及以上）下都缩小了搜索范围。\n\n证明分析自变量递减趋于 0 时函数的行为，利用双伽马函数在自变量加二分之一处的值在 0 处光滑，故余项函数等于负的自变量对数加一个有界项，其导数等于负的自变量倒数加一个有界项。结合完全单调性给出的函数非负、一阶导数非正、二阶导数非负，得到常数项系数非负，并对非常值函数排除该系数为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 153–155, 162–164",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note). Problem 1 is posed by Yang–Chu–Zhang (2015), p. 16.",
+        "revision": "4228a3b3c59a77e47c413027c21ddd606fc9fb2b",
+        "sha256": "1a722560a65f6cf31058476950620f968e740a5b69f0b6aa2c772b06c35f4a26"
+      },
+      "state": "preparing",
+      "target_digest": "464394c0bb7aa5d7608b86c7a1e2657e870c0105d5893a48f1bd45d0454296c9"
+    }
+  }
 }
